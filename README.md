@@ -36,7 +36,7 @@ A sleek, single-file web application powered by **Google's Gemini 2.5 Flash** fo
 ## 🛠️ Tech Stack
 
 -   **Frontend:** HTML5, CSS3 (Custom Properties, Flexbox, Grid), Vanilla JavaScript (ES6+ Class-based structure)
--   **AI Model:** [Google Gemini 1.5 Flash API](https://ai.google.dev/)
+-   **AI Model:** [Google Gemini 2.5 Flash API](https://ai.google.dev/)
 -   **Libraries:**
     -   [Marked.js](https://marked.js.org/): For parsing Markdown into HTML.
     -   [Highlight.js](https://highlightjs.org/): For code syntax highlighting.
