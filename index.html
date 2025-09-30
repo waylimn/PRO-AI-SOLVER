@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🤖 Pro AI Question Solver</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- Highlight.js for Code Syntax Highlighting -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+<!-- KaTeX for Math Rendering -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+<!-- Your Custom Stylesheet -->
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <header class="card header">
+    <h1>🤖 Pro AI Solver</h1>
+    <i class="bi bi-moon-stars-fill toggle-btn" id="modeToggle"></i>
+  </header>
+  <p class="subtitle">Get exam-style answers with steps, diagrams & equations</p>
+
+  <!-- Settings Card -->
+  <div class="card settings-card">
+    <div class="form-group" style="margin-bottom: 1.5rem;">
+      <label for="languageSelect">🌐 Answer Language</label>
+      <select id="languageSelect">
+        <option value="">-- Choose Language --</option>
+        <option value="english">English</option>
+        <option value="bengali">বাংলা</option>
+        <option value="hindi">हिन्दी</option>
+        <option value="sanskrit">संस्कृत</option>
+        <option value="urdu">اردو</option>
+        <option value="nepali">नेपाली</option>
+        <option value="tamil">தமிழ்</option>
+        <option value="telugu">తెలుగు</option>
+        <option value="malayalam">മലയാളം</option>
+        <option value="kannada">ಕನ್ನಡ</option>
+        <option value="marathi">मराठी</option>
+        <option value="gujarati">ગુજરાતી</option>
+        <option value="punjabi">ਪੰਜਾਬੀ</option>
+        <option value="odia">ଓଡ଼ିଆ</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="responseStyle">🎯 Response Style</label>
+      <select id="responseStyle">
+        <option value="detailed">Detailed</option>
+        <option value="shorts">Short</option>
+        <option value="step">Step-by-Step</option>
+        <option value="examples">With Examples</option>
+        <option value="exam">📝 Exam Question</option>
+      </select>
+    </div>
+    <div class="form-group" id="examSubmenu" style="display:none; margin-top: 1.5rem;">
+      <label for="examType">📝 Exam Answer Type</label>
+      <select id="examType">
+        <option value="short">Short Type Answer</option>
+        <option value="broad">Broad Type Answer</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Subjects Card -->
+  <div class="card subjects-container">
+    <div class="subjects-header">
+      <h3>📚 Choose Your Subject</h3>
+    </div>
+    <div class="subjects-wrapper">
+      <button class="nav-arrow left" id="scrollLeft"><i class="bi bi-chevron-left"></i></button>
+      <div class="subjects" id="subjectsContainer">
+        <!-- Subject buttons will be populated by JS -->
+      </div>
+      <button class="nav-arrow right" id="scrollRight"><i class="bi bi-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Input Card -->
+  <div class="card input-section">
+    <textarea id="questionInput" placeholder="Type your question here, or upload an image..."></textarea>
+    
+    <!-- Image Upload Area -->
+    <div class="image-upload-area">
+      <div class="image-upload" id="imageUpload">
+        <span>📷 Tap to upload an image</span>
+        <input type="file" id="fileInput" accept="image/*">
+      </div>
+    </div>
+
+    <button id="solveBtn" class="solve-btn" style="margin-top: 1.5rem;">🚀 Solve Question</button>
+  </div>
+
+  <!-- Loading & Result -->
+  <div id="loading" class="loading card">
+    <div class="spinner"></div>
+    <p>AI is analyzing...</p>
+  </div>
+
+  <div id="result" class="result card">
+    <div class="result-header">✅ Solution</div>
+    <div id="resultContent" class="result-content"></div>
+    <div class="action-buttons">
+      <button class="action-btn" id="copyBtn">📋 Copy</button>
+      <button class="action-btn" id="printBtn">🖨️ Print</button>
+    </div>
+  </div>
+
+  <div id="error" class="error"></div>
+</div>
+
+<!-- External Libraries & Your Custom Script -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
