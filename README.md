@@ -1,11 +1,13 @@
 # Pro AI Question Solver 🤖
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Technology](https://img.shields.io/badge/Technology-HTML%20%7C%20CSS%20%7C%20JS-blue)](https://developer.mozilla.org/)
+[![Structure](https://img.shields.io/badge/Structure-HTML%20%7C%20CSS%20%7C%20JS-blue)](https://developer.mozilla.org/)
 [![Powered by](https://img.shields.io/badge/Powered%20By-Google%20Gemini-orange)](https://ai.google.dev/)
 [![Status](https://img.shields.io/badge/Status-Active-success.svg)]()
 
-A sleek, single-file web application powered by **Google's Gemini 2.5 Flash** for solving academic questions across a wide range of subjects. This tool supports text and image inputs, provides multi-language answers, and renders beautiful, exam-ready solutions with code syntax highlighting and LaTeX math formulas.
+A sleek, modular web application powered by **Google's Gemini 2.5 Flash** for solving academic questions across a wide range of subjects. This tool supports text and image inputs, provides multi-language answers, and renders beautiful, exam-ready solutions with code syntax highlighting and LaTeX math formulas.
+
+This project is organized with best practices, separating structure (HTML), styling (CSS), and logic (JavaScript) for enhanced maintainability and scalability.
 
 ---
 
@@ -24,18 +26,18 @@ A sleek, single-file web application powered by **Google's Gemini 2.5 Flash** fo
 -   **📚 Multi-Subject Support:** A dynamic, smooth-scrolling horizontal menu with over 20 subjects, from Math and Physics to History and Philosophy.
 -   **🌐 Multi-Language Support:** Get answers in 14+ languages, including English, Hindi, Bengali, Tamil, and more.
 -   **🎯 Customizable Response Styles:** Tailor the AI's output to be detailed, short, step-by-step, or even formatted as a formal exam answer.
--   **💅 Modern & Professional UI:** A completely redesigned, clean interface with a professional color palette, subtle animations, and improved UX.
+-   **💅 Modern & Professional UI:** A clean, organized interface with a professional color palette, subtle animations, and improved UX.
 -   **🌓 Dark & Light Mode:** A sleek theme toggle for comfortable viewing in any lighting condition.
 -   **💻 Code & Math Rendering:**
     -   **Syntax Highlighting:** Code blocks are beautifully rendered using `Highlight.js`.
     -   **LaTeX Support:** Mathematical equations are perfectly formatted using `KaTeX`.
 -   **📋 Easy Output Handling:** Instantly copy the formatted text or use the print-friendly mode to get a clean, paper-ready version of the solution.
--   **🚀 Zero Dependencies, Single-File:** The entire application is contained within a single `index.html` file. No builds, no installations, just download and run.
+-   **✅ Organized Codebase:** The project is split into separate HTML, CSS, and JavaScript files, following industry best practices.
 -   **📱 Fully Responsive:** Works seamlessly on desktop, tablet, and mobile devices.
 
 ## 🛠️ Tech Stack
 
--   **Frontend:** HTML5, CSS3 (Custom Properties, Flexbox, Grid), Vanilla JavaScript (ES6+ Class-based structure)
+-   **Frontend:** HTML5, CSS3 (Custom Properties, Flexbox), Vanilla JavaScript (ES6+ Class-based structure)
 -   **AI Model:** [Google Gemini 2.5 Flash API](https://ai.google.dev/)
 -   **Libraries:**
     -   [Marked.js](https://marked.js.org/): For parsing Markdown into HTML.
@@ -45,7 +47,7 @@ A sleek, single-file web application powered by **Google's Gemini 2.5 Flash** fo
 
 ## 🚀 Getting Started
 
-Getting this project up and running is incredibly simple due to its single-file nature.
+Setting up this project is straightforward. Follow the steps below to get your own local copy up and running.
 
 ### Prerequisites
 
@@ -54,31 +56,46 @@ Getting this project up and running is incredibly simple due to its single-file 
 
 ### Installation
 
-**Option 1: Clone the repository**```bash
+**1. Clone the Repository**
+```bash
 git clone https://github.com/your-username/pro-ai-solver.git
 cd pro-ai-solver
 ```
+*Alternatively, you can download the repository as a ZIP file and extract it.*
 
-**Option 2: Download the file**
-Simply download the `index.html` file from this repository.
+**2. Configure Your API Key**
+Before the application can work, you must add your Gemini API key.
 
-After getting the file, just open `index.html` in your web browser.
-
-## 🔧 Configuration
-
-Before you can use the application, you must add your Gemini API key.
-
-1.  Open the `index.html` file in a text editor.
-2.  Navigate to the `<script>` tag at the bottom of the file.
-3.  Find the following line within the `AIQuestionSolver` class constructor (around line 530):
+1.  Open the newly created project folder.
+2.  Open the `script.js` file in a text editor.
+3.  Find the following line:
     ```javascript
     this.apiKey = "YOUR_GEMINI_API_KEY";
     ```
 4.  Replace `"YOUR_GEMINI_API_KEY"` with your actual API key from Google AI Studio.
-5.  Save the file.
+5.  Save the `script.js` file.
+
+**3. Run the Application**
+Simply open the `index.html` file in your web browser. That's it!
 
 > **Warning**
-> Do not expose your API key publicly. If you fork this repository on GitHub, consider using a backend proxy or environment variables to protect your key if you deploy it. For local use, editing the file directly is fine.
+> Do not expose your API key publicly. The current setup is for local development only. If you plan to deploy this project, use a backend proxy or serverless function to protect your key.
+
+## 📂 Project Structure
+
+The project is intentionally structured to separate concerns, making it clean and easy to understand.
+
+```
+pro-ai-solver/
+├── 📄 index.html      # The main HTML file (structure)
+├── 🎨 style.css       # All styling rules (presentation)
+└── 📜 script.js       # Application logic and API calls (behavior)
+```
+
+This separation provides several key benefits:
+-   **Maintainability:** It's easier to find and update code when logic, styles, and structure are in their own files.
+-   **Readability:** Each file has a clear and distinct purpose.
+-   **Scalability:** This structure makes it simpler to add new features or expand the project in the future.
 
 ## 💡 How to Use
 
@@ -91,17 +108,6 @@ Before you can use the application, you must add your Gemini API key.
     -   Click the "Tap to upload an image" area to upload a picture containing your question.
 5.  **Get Solution:** Click the "🚀 Solve Question" button.
 6.  **View Result:** The AI's formatted answer will appear at the bottom. You can then use the "Copy" or "Print" buttons as needed.
-
-## 📂 Project Structure
-
-This project is intentionally designed as a "zero-build" application.
-
-```
-.
-└── index.html   (Contains all HTML, CSS, and JavaScript)
-```
-
-This single-file structure makes it extremely portable and easy to use. Simply open the file, and it works.
 
 ## 🤝 Contributing
 
